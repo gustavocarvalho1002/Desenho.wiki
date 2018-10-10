@@ -144,17 +144,79 @@ tipo de associação ( é parte de , todo/parte) onde o objeto parte é um atrib
 ###  **5. Composição**
 Relacionamento entre um elemento ( o todo) e outros elementos (as partes) onde as parte só podem pertencer ao todo e são criadas e destruídas com ele.
 
+
 # **Padrões GOF**
 
 Template MEthod
 Strategy
 Composite
-Adapter
 Abstract Factory
 MethodFactory
 
 ## **1. Criacionais**
 
+### **1.1 Factory Method**
+
+Permite às classes delegar para subclasses decidirem, isso é feito através da criação de objetos que chamam o método fabrica especificado numa interface e implementado por um classe filha ou implementado numa classe abstrata e opcionalmente sobrescrito por classes derivadas.
+
+![](./uml_factory_method.png)
+
+Exemplo código Factory Method:
+
+*produtos abstratos e concretos*
+```javac
+public abstract class Pessoa {
+ 
+    public String nome;
+    public String sexo;
+ 
+}
+ 
+class Homem extends Pessoa {
+     
+    public Homem(String nome) {
+        this.nome = nome;
+        System.out.println(“Olá Senhor ” + this.nome);
+    }
+}
+ 
+class Mulher extends Pessoa {
+     
+    public Mulher(String nome) {
+        this.nome = nome;
+        System.out.println(“Olá Senhora ” + this.nome);
+    }
+ 
+}
+```
+
+*implementaçaõ do factory method*
+
+```java
+class FactoryPessoa {
+ 
+    public Pessoa getPessoa(String nome, String sexo) {
+        if (sexo.equals(“M”))
+            return new Homem(nome);
+        if (sexo.equals(“F”))
+            return new Mulher(nome);
+    }
+ 
+}
+```
+
+*execução*
+```java
+public class TesteApp {
+     
+    public static void main(String args[]) {
+        FactoryPessoa factory = new FactoryPessoa();
+        String nome = “Carlos”;
+        String sexo = “M”;
+        factory.getPessoa(nome, sexo);
+    }
+}
+```
 ## **2. Estruturais**
 
 ### **2.1 Adapter**
@@ -163,101 +225,251 @@ Permitir que um objeto seja substituído por outro que, apesar de realizar a mes
 
 ![](./uml_adapter.png)
 
-Exemplo código adapter(Emppresa que está substuindo o modo de bater ponto por um novo):
+Exemplo código adapter:
 
-**- Ponto de controle atual**
-
-Classe Employee
+Adaptador de entrada
 ```java
-public class Employee {
-	
-	private String name;
-	
-	public Employee (String name) {
-		this.name = name;
-	}
+//Classe adaptada(Adaptee)
+class EntradaPS2 {
 
-	public String getName() {
-		return name;
-	}
+    //Solicitação Especifica
+    public void conectarEntradaPS2() {
+        System.out.println("Conectado na entrada PS2");
+    }
 }
 
-```
-Classe PointControl
-```java
-public class PointControl {
-	
-	int pointControlResponsibleID;
-	
-	public PointControl(int pointControlResponsibleID){
-		this.pointControlResponsibleID = pointControlResponsibleID;
-	}
-	
-	public void registerEntry(Employee employee) {
-		Calendar calendar = Calendar.getInstance();
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd/MM/yyyy H:m:s");
-		String format = simpleDateFormat.format(calendar.getTime());
-		System.out.println("Entrada: " + employee.getName() + " �s " + format);
-	}
-	
-	public void registerExit(Employee employee) {
-		Calendar calendar = Calendar.getInstance();
-		SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd/MM/yyyy H:m:s");
-		String format = simpleDateFormat.format(calendar.getTime());
-		System.out.println("Sa�da: " + employee.getName() + " �s " + format);
-	}
+//Classe alvo(Target)
+class EntradaUSB {
 
+    //Solicitação
+    public void conectarEntradaUSB() {
+        System.out.println("Conectado na entrada USB");
+    }
+}
+
+//Classe adaptador(Adapter)
+class AdapterEntrada extends EntradaUSB {
+
+    private EntradaPS2 entradaPS2;
+
+    public AdapterEntrada(EntradaPS2 entradaPs2) {
+        this.entradaPS2 = entradaPs2;
+    }
+
+    //Solicitação
+    public void conectarEntradaUSB() {
+        entradaPS2.conectarEntradaPS2();
+    }
+}
+
+//Classe Cliente(Client)
+public class Teclado {
+
+    public static void main(String[] args) {
+        EntradaPS2 ps2 = new EntradaPS2();
+        AdapterEntrada adaptador = new AdapterEntrada(ps2);
+        adaptador.conectarEntradaUSB();
+    }
+}
 }
 ```
+### **2.2 Composite**
+Padrão de projeto de software utilizado para representar um objeto formado pela composição de objetos similares. Este conjunto de objetos pressupõe uma mesma hierarquia de classes a que ele pertence. Tal padrão é, normalmente, utilizado para representar listas recorrentes - ou recursivas - de elementos.
 
-**- Adapter**
-Classe PointControlAdapter
+![](./uml_composite.png)
+
+Exemplo de código composite:
+
+*component*
 ```java
-public class PointControlAdapter extends PointControl {
+public interface Stretch {
 	
-	private NewPointControl newPointControl;
-
-	public PointControlAdapter(int pointControlResponsibleID) {
-		super(pointControlResponsibleID);
-		this.newPointControl = new NewPointControl(001);
-	}
-	
-	public void registerEntry(Employee employee){
-		this.newPointControl.register(employee, true);
-	}
-	
-	public void registerExit(Employee employee){
-		this.newPointControl.register(employee, false);
-	}
-
+	public void printStretch();
 }
 ```
 
-**- Adaptee**
-Classe pointControlResponsibleID
-```Java
-public class NewPointControl {
+*leaf 1*
+```java
+public class StretchByCar implements Stretch {
 	
-	int pointControlResponsibleID;
-	
-	public NewPointControl(int pointControlReponsibleID){
-		this.pointControlResponsibleID = pointControlResponsibleID;
-	}
+	private String direction;
 
-	public void register(Employee employee, boolean isEntry){
-		Calendar calendar = Calendar.getInstance();
-		SimpleDateFormat simpleDataFormat = new SimpleDateFormat("dd/MM/yyyy H:m:s");
-		String format = simpleDataFormat.format(calendar.getTime());
+	public StretchByCar(String direction, double distance){
+		this.direction = direction;
+	}
+	
+	@Override
+	public void printStretch() {
+		System.out.println("Go by Car: ");
+		System.out.println(this.direction);
+	}
+	
+}
+```
+*leaf 2*
+```java
+public class StretchByFoot implements Stretch {
+	
+	private String direction;
+
+	public StretchByFoot(String direction, double distance){
+		this.direction = direction;
+	}
+	
+	@Override
+	public void printStretch() {
+		System.out.println("Go by Foot: ");
+		System.out.println(this.direction);
+	}
+}
+```
+
+```java
+public class StretchBySubway implements Stretch {
+	
+	private String direction;
+
+	public StretchBySubway(String direction, double distance){
+		this.direction = direction;
+	}
+	
+	@Override
+	public void printStretch() {
+		System.out.println("Go by Subway: ");
+		System.out.println(this.direction);
+	}
+	
+}
+```
+
+*execução*
+```java
+public class CompositeTest {
+
+	public static void main(String[] args) {
+		Stretch stretch01 = new StretchByFoot("Go to Dundas Street.");
+		Stretch stretch02 = new StretchByCar("Go to Main Av.");
+		Stretch stretch03 = new StretchByCar("Go to Palace Square");
+		Stretch stretch04 = new StretchBySubway("Go to Lincon St.");
 		
-		if(isEntry == true){
-			System.out.println("Entrada: " + employee.getName() + " �s " + format);
-		} else{
-			System.out.println("Sa�da: " + employee.getName() + " �s " + format);		
-		}		
+		Path path1 = new Path();
+		path1.addStretch(stretch01);
+		path1.addStretch(stretch02);
+		System.out.println("First Path: ");
+		path1.printStretch();
+		
+		Path path2 = new Path();
+		path2.addStretch(path1);
+		path2.addStretch(stretch03);
+		System.out.println("--------------");
+		System.out.println("Second Path: ");
+		path2.printStretch();
+		
+		Path path3 = new Path();
+		path3.addStretch(path2);
+		path3.addStretch(stretch04);
+		System.out.println("--------------");
+		System.out.println("Third Path: ");
+		path3.printStretch();	
 	}
 }
 ```
 
+### **2.3 Decorator**
+Padrão de projeto de software que permite adicionar um comportamento a um objeto já existente em tempo de execução, ou seja, agrega dinamicamente responsabilidades adicionais a um objeto.[1] Decorators oferecem uma alternativa flexível ao uso de herança para estender uma funcionalidade, com isso adiciona-se uma responsabilidade ao objeto e não à classe.
+
+![](./uml_decorator.png)
+
+Exemplo de código decorator:
+
+*componente*
+```java
+public interface Arma{
+
+  public void montar();
+}
+```
+
+*component concreto*
+```java
+public class ArmaBase implements Arma{
+
+  @Override
+  public void montar(){
+    System.out.println("Essa é uma arma base");
+  }
+}
+```
+
+*decorator*
+```java
+public class ArmaDecorator implements Arma{
+
+  public Arma arma;
+
+  public ArmaDecorator(Arma arma){
+    this.arma = arma;
+  }
+
+  @Override
+  public void montar(){
+    this.arma.montar();
+  }
+}
+```
+
+*decorator concreto 1*
+```java
+public class Mira extends ArmaDecorator{
+
+  public Mira(Arma arma){
+    super(arma);
+  }
+
+  @Override
+  public void montar(){
+    super.montar();
+    System.out.println("Adicionando mira a arma");
+  }
+
+}
+```
+
+*decorator concreto 2*
+```java
+public class Silenciador extends ArmaDecorator{
+
+  public Silenciador(Arma arma){
+    super(arma);
+  }
+
+  @Override
+  public void montar(){
+    super.montar();
+    System.out.println("Adicionando silenciador a arma");
+  }
+
+}
+```
+
+*execução*
+```java
+/* Monta uma arma com mira e silenciador */
+Arma armaCompleta = new Silenciador( new Mira( new ArmaBase() ) );
+armaCompleta.montar();
+
+/* Monta uma arma sem acessórios */
+Arma armaB = new ArmaBase();
+armaB.montar();
+
+/* Monta uma arma com silenciador */
+Arma armaComSilenciador = new Silenciador( armaB );
+armaComSilenciador.montar();
+
+/* Monta uma arma com mira */
+Arma armaComMira = new Mira( armaB );
+armaComMira.montar();
+```
 
 
 ## **3. Comportamentais**

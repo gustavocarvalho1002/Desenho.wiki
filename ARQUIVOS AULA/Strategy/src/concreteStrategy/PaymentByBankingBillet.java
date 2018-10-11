@@ -1,7 +1,4 @@
 package concreteStrategy;
-
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
 import java.util.Locale;
 
 import strategy.Payment;
@@ -11,15 +8,11 @@ public class PaymentByBankingBillet implements Payment {
 	private String bankingBilletPayerName;
 	private String bankingBilletBeneficiaryName;
 	private String bankingBilletNumber;
-	private String bankingBilletExpiryDate;
-	
-	SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd/MM/yyyy");
 
-	public PaymentByBankingBillet(String bankingBilletPayerName, String bankingBilletBeneficiaryName, String bankingBilletNumber, Calendar bankingBilletExpiryDate) {
+	public PaymentByBankingBillet(String bankingBilletPayerName, String bankingBilletBeneficiaryName, String bankingBilletNumber) {
 		this.bankingBilletPayerName = bankingBilletPayerName;
 		this.bankingBilletBeneficiaryName = bankingBilletBeneficiaryName;
 		this.bankingBilletNumber = bankingBilletNumber;
-		this.bankingBilletExpiryDate = simpleDateFormat.format(bankingBilletExpiryDate.getTime());
 	}
 	
 	@Override
@@ -32,7 +25,6 @@ public class PaymentByBankingBillet implements Payment {
 		System.out.println("Banking Billet's Payer Name: " + this.bankingBilletPayerName);
 		System.out.println("Banking Billet's Beneficiary Name: " + this.bankingBilletBeneficiaryName);
 		System.out.println("Banking Billet's Number: " + this.bankingBilletNumber);
-		System.out.println("Banking Billet's Expiry Date: " + this.bankingBilletExpiryDate);
 	}
 }
 

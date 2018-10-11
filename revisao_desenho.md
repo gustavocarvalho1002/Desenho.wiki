@@ -164,7 +164,7 @@ Permite às classes delegar para subclasses decidirem, isso é feito através da
 Exemplo código Factory Method:
 
 *produtos abstratos e concretos*
-```javac
+```java
 public abstract class Pessoa {
  
     public String nome;
@@ -323,7 +323,7 @@ public class StretchByFoot implements Stretch {
 	}
 }
 ```
-
+*leaf 3*
 ```java
 public class StretchBySubway implements Stretch {
 	
@@ -339,6 +339,29 @@ public class StretchBySubway implements Stretch {
 		System.out.println(this.direction);
 	}
 	
+}
+```
+*composite*
+
+```java
+public class Path implements Stretch {
+	
+	private List <Stretch> stretches = new ArrayList <Stretch>();
+	
+	public void addStretch(Stretch stretch){
+		this.stretches.add(stretch);
+	}
+	
+	public void removeStretch(Stretch stretch){
+		this.stretches.remove(stretch);
+	}
+	
+	@Override
+	public void printStretch() {
+		for(Stretch stretch : this.stretches){
+			stretch.printStretch();
+		}
+	}
 }
 ```
 
@@ -471,5 +494,215 @@ Arma armaComMira = new Mira( armaB );
 armaComMira.montar();
 ```
 
-
 ## **3. Comportamentais**
+### **3.1 Strategy**
+O padrão Strategy serve para “definir uma família de algoritmos, encapsular cada uma delas e torná-las intercambiáveis. Strategy permite que o algoritmo varie independentemente dos clientes que o utilizam.
+Em outras palavras, Strategy nos permite configurar uma classe com um de vários comportamentos, utilizando o conceito de OO chamado de composição.
+
+![](./uml_strategy.png)
+
+Exemplo de código:
+
+*contexts*
+```java
+public class Item {
+	
+	String itemCode;
+	double itemPrice;
+	
+	public Item(String itemCode, double itemPrice){
+		this.itemCode = itemCode;
+		this.itemPrice = itemPrice;
+	}
+	
+	public String getItemCode() {
+		return itemCode;
+	}
+	
+	public void setItemCode(String itemCode) {
+		this.itemCode = itemCode;
+	}
+	
+	public double getItemPrice() {
+		return itemPrice;
+	}
+	
+	public void setItemPrice(double itemPrice) {
+		this.itemPrice = itemPrice;
+	}
+}
+```
+```java
+public class ShoppingContext {
+	
+	List<Item> items;
+	Payment payment;
+	
+	public ShoppingContext() {
+		this.items = new ArrayList<Item>();
+	}
+	
+	public void addItem(Item item) {
+		this.items.add(item);
+	}
+	
+	public void removeItem(Item item) {
+		this.items.remove(item);
+	}
+	
+	public double calculateTotalPrice() {
+		double sum = 0;
+		for(Item item : items) {
+			sum += item.getItemPrice();
+		}
+		return sum;
+	}
+	
+	public void pay(Payment payment){
+		double amount = this.calculateTotalPrice();
+		this.payment = payment;
+		this.payment.pay(amount);	
+	}
+	
+	//Other important typical processing for shopping context...
+
+}
+```
+
+*strategy*
+```java
+public interface Payment {
+	
+	public void pay (double amount);
+
+}
+```
+
+*concrete strategy 1*
+```java
+public class PaymentByBankingBillet implements Payment {
+	
+	private String bankingBilletPayerName;
+	private String bankingBilletBeneficiaryName;
+	private String bankingBilletNumber;
+
+	public PaymentByBankingBillet(String bankingBilletPayerName, String bankingBilletBeneficiaryName, String bankingBilletNumber) {
+		this.bankingBilletPayerName = bankingBilletPayerName;
+		this.bankingBilletBeneficiaryName = bankingBilletBeneficiaryName;
+		this.bankingBilletNumber = bankingBilletNumber;
+	}
+	
+	@Override
+	public void pay(double amount) {
+		// Payment Strategy by using a Banking Billet
+		//Here is the place to implements the details to deal with a payment by using a Banking Billet
+		double formattedAmount = Double.valueOf(String.format(Locale.UK,  "%.2f", amount));
+		System.out.println(formattedAmount + " paid with banking billet");
+		System.out.println("The banking billet's details are:");
+		System.out.println("Banking Billet's Payer Name: " + this.bankingBilletPayerName);
+		System.out.println("Banking Billet's Beneficiary Name: " + this.bankingBilletBeneficiaryName);
+		System.out.println("Banking Billet's Number: " + this.bankingBilletNumber);
+	}
+}
+```
+
+*concrete strategy 2*
+```java
+public class PaymentByCreditCard implements Payment {
+	
+	private String creditCardOwnerName;
+	private String creditCardNumber;
+	private int creditCardCheckerCode;
+
+	public PaymentByCreditCard(String creditCardOwnerName, String creditCardNumber, int creditCardCheckerCode) {
+		this.creditCardOwnerName = creditCardOwnerName;
+		this.creditCardNumber = creditCardNumber;
+		this.creditCardCheckerCode = creditCardCheckerCode;
+	}
+	
+	@Override
+	public void pay(double amount) {
+		// Payment Strategy by using a Credit Card
+		//Here is the place to implements the details to deal with a payment by using a Credit Card
+		double formattedAmount = Double.valueOf(String.format(Locale.UK,  "%.2f", amount));
+		System.out.println(formattedAmount + " paid with credit/debit card");
+		System.out.println("The credit card's details are:");
+		System.out.println("Credit Card's Owner Name: " + this.creditCardOwnerName);
+		System.out.println("Credit Card's Owner Number: " + this.creditCardNumber);
+		System.out.println("Credit Card's Owner Checker Code: " + this.creditCardCheckerCode);
+	}
+}
+```
+
+### **3.2 Template Method**
+
+Definir a ordem na qual determinados passos devem ser realizados na resolução de um problema e permitir que esses passos possam ser realizados de formas diferentes de acordo com a situação.
+
+![](./uml_template_method.png)
+
+Exemplo código:
+
+*Abstract class*
+```java
+public abstract class AbstractClass {
+	
+	public final void templateMethod(){
+		operation1();
+		operation2();
+		operation3();
+	}
+	
+	public abstract void operation1();
+	public abstract void operation2();
+	public abstract void operation3();
+
+}
+```
+
+*Concrete class*
+```java
+public class ConcreteClass extends AbstractClass {
+
+	public ConcreteClass() {
+		// TODO Auto-generated constructor stub
+	}
+
+	@Override
+	public void operation1() {
+		// TODO Auto-generated method stub
+		System.out.println("Implementing the body of the operation1, specific for this ConcreteClass");
+
+	}
+
+	@Override
+	public void operation2() {
+		// TODO Auto-generated method stub
+		System.out.println("Implementing the body of the operation2, specific for this ConcreteClass");
+
+	}
+
+	@Override
+	public void operation3() {
+		// TODO Auto-generated method stub
+		System.out.println("Implementing the body of the operation3, specific for this ConcreteClass");
+	}
+
+}
+
+```
+
+*execução*
+```java
+public class TemplateMethodTest {
+
+	/**
+	 * Testing the Template Method Pattern...
+	 */
+	public static void main(String[] args) {
+		AbstractClass generic = new ConcreteClass();
+		generic.templateMethod();
+
+	}
+
+}
+```

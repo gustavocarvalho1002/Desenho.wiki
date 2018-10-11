@@ -11,15 +11,11 @@ public class PaymentByCreditCard implements Payment {
 	private String creditCardOwnerName;
 	private String creditCardNumber;
 	private int creditCardCheckerCode;
-	private String creditCardExpiryDate;
-	
-	SimpleDateFormat simpleDateFormat = new SimpleDateFormat("dd/MM/yyyy");
 
-	public PaymentByCreditCard(String creditCardOwnerName, String creditCardNumber, int creditCardCheckerCode, Calendar creditCardExpiryDate) {
+	public PaymentByCreditCard(String creditCardOwnerName, String creditCardNumber, int creditCardCheckerCode) {
 		this.creditCardOwnerName = creditCardOwnerName;
 		this.creditCardNumber = creditCardNumber;
 		this.creditCardCheckerCode = creditCardCheckerCode;
-		this.creditCardExpiryDate = simpleDateFormat.format(creditCardExpiryDate.getTime());
 	}
 	
 	@Override
@@ -32,6 +28,5 @@ public class PaymentByCreditCard implements Payment {
 		System.out.println("Credit Card's Owner Name: " + this.creditCardOwnerName);
 		System.out.println("Credit Card's Owner Number: " + this.creditCardNumber);
 		System.out.println("Credit Card's Owner Checker Code: " + this.creditCardCheckerCode);
-		System.out.println("Credit Card's Owner Expiry Date: " + this.creditCardExpiryDate);
 	}
 }

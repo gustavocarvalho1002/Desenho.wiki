@@ -599,9 +599,11 @@ public class PaymentByBankingBillet implements Payment {
 		double formattedAmount = Double.valueOf(String.format(Locale.UK,  "%.2f", amount));
 		System.out.println(formattedAmount + " paid with banking billet");
 		System.out.println("The banking billet's details are:");
-		System.out.println("Banking Billet's Payer Name: " + this.bankingBilletPayerName);
+		System.out.println("Banking Billet's Payer Name: " + 
+        this.bankingBilletPayerName);
 		System.out.println("Banking Billet's Beneficiary Name: " + this.bankingBilletBeneficiaryName);
-		System.out.println("Banking Billet's Number: " + this.bankingBilletNumber);
+		System.out.println("Banking Billet's Number: " + 
+        this.bankingBilletNumber);
 	}
 }
 ```
@@ -627,9 +629,12 @@ public class PaymentByCreditCard implements Payment {
 		double formattedAmount = Double.valueOf(String.format(Locale.UK,  "%.2f", amount));
 		System.out.println(formattedAmount + " paid with credit/debit card");
 		System.out.println("The credit card's details are:");
-		System.out.println("Credit Card's Owner Name: " + this.creditCardOwnerName);
-		System.out.println("Credit Card's Owner Number: " + this.creditCardNumber);
-		System.out.println("Credit Card's Owner Checker Code: " + this.creditCardCheckerCode);
+		System.out.println("Credit Card's Owner Name: " + 
+        this.creditCardOwnerName);
+		System.out.println("Credit Card's Owner Number: " + 
+        this.creditCardNumber);
+		System.out.println("Credit Card's Owner Checker Code: " + 
+        this.creditCardCheckerCode);
 	}
 }
 ```
@@ -670,21 +675,24 @@ public class ConcreteClass extends AbstractClass {
 	@Override
 	public void operation1() {
 		// TODO Auto-generated method stub
-		System.out.println("Implementing the body of the operation1, specific for this ConcreteClass");
+		System.out.println("Implementing the body 
+        of the operation1, specific for this ConcreteClass");
 
 	}
 
 	@Override
 	public void operation2() {
 		// TODO Auto-generated method stub
-		System.out.println("Implementing the body of the operation2, specific for this ConcreteClass");
+		System.out.println("Implementing the body 
+        of the operation2, specific for this ConcreteClass");
 
 	}
 
 	@Override
 	public void operation3() {
 		// TODO Auto-generated method stub
-		System.out.println("Implementing the body of the operation3, specific for this ConcreteClass");
+		System.out.println("Implementing the body 
+        of the operation3, specific for this ConcreteClass");
 	}
 
 }

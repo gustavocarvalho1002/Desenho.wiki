@@ -1,5 +1,5 @@
 # Conceitos de Orientação
-## **Herença**
+## **Herança**
 
 Classe Pessoa:
 ```java

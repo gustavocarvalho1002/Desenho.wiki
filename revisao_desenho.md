@@ -217,6 +217,103 @@ public class TesteApp {
     }
 }
 ```
+### **1.2 Builder**
+
+Builder é útil quando se há vários atributos que precisam
+ser inicializados no construtor.
+ 
+O padrão Builder é um padrão de projetos de software comum que é usado para encapsular
+a lógica de construção de um objeto. Este padrão é frequentemente utilizado quando o
+processo de construção de um objeto é considerado complexo e também é adequado quando
+se trata da construção de representações múltiplas de uma mesma classe.
+
+![](./uml_builder_2.png)
+
+Exemplo de código:
+
+*Product*
+```java
+class Pizza {
+    private String sauce = "";
+    private String topping = "";
+
+    public void setSauce(String sauce) {
+        this.sauce = sauce;
+    }
+
+    public void setTopping(String topping) {
+        this.topping = topping;
+    }
+}
+```
+
+*Builder*
+```java
+abstract class PizzaBuilder {
+    protected Pizza pizza;
+
+    public Pizza getPizza() {
+        return pizza;
+    }
+
+    public void createNewPizzaProduct() {
+        pizza = new Pizza();
+    }
+
+    public abstract void buildSauce();
+    public abstract void buildTopping();
+}
+```
+
+*Concrete Builder*
+```java
+class SpicyPizzaBuilder extends PizzaBuilder {
+    public void buildSauce() {
+        pizza.setSauce("hot");
+    }
+
+    public void buildTopping() {
+        pizza.setTopping("pepperoni+salami");
+    }
+}
+```
+
+*Director*
+```java
+class Waiter {
+    private PizzaBuilder pizzaBuilder;
+
+    public void setPizzaBuilder(PizzaBuilder pb) {
+        pizzaBuilder = pb;
+    }
+
+    public Pizza getPizza() {
+        return pizzaBuilder.getPizza();
+    }
+
+    public void constructPizza() {
+        pizzaBuilder.createNewPizzaProduct();
+        pizzaBuilder.buildSauce();
+        pizzaBuilder.buildTopping();
+    }
+}
+```
+
+*Execução*
+```java
+public class PizzaBuilderDemo {
+    public static void main(String[] args) {
+        Waiter waiter = new Waiter();
+        PizzaBuilder spicyPizzaBuilder = new SpicyPizzaBuilder();
+
+        waiter.setPizzaBuilder( spicyPizzaBuilder );
+        waiter.constructPizza();
+
+        Pizza pizza = waiter.getPizza();
+    }
+}
+```
+
 ## **2. Estruturais**
 
 ### **2.1 Adapter**
@@ -492,6 +589,56 @@ armaComSilenciador.montar();
 /* Monta uma arma com mira */
 Arma armaComMira = new Mira( armaB );
 armaComMira.montar();
+```
+
+### **2.4 Facade**
+
+O padrão de design da fachada oculta a complexidade de uma tarefa e fornece uma interface simples. Um bom exemplo é a inicialização de um computador. Quando um computador é iniciado, ele envolve o trabalho de cpu, memória, disco rígido, etc. Para facilitar o uso dos usuários, podemos adicionar uma fachada que envolve a complexidade da tarefa e fornecer uma interface simples.
+
+![](./uml_facade.png)
+
+Exemplo de código:
+```java
+//the components of a computer
+ 
+class CPU {
+    public void processData() { }
+}
+ 
+class Memory {
+    public void load() { }
+}
+ 
+class HardDrive {
+    public void readdata() { }
+}
+ 
+/* Facade */
+class Computer {
+    private CPU cpu;
+    private Memory memory;
+    private HardDrive hardDrive;
+ 
+    public Computer() {
+        this.cpu = new CPU();
+        this.memory = new Memory();
+        this.hardDrive = new HardDrive();
+    }
+ 
+    public void run() {
+        cpu.processData();
+        memory.load();
+        hardDrive.readdata();
+    }
+}
+ 
+ 
+class User {
+    public static void main(String[] args) {
+        Computer computer = new Computer();
+        computer.run();
+    }
+}
 ```
 
 ## **3. Comportamentais**
